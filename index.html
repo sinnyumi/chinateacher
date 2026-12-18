@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선생님께 전하는 마음 · 写给老师的信</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fdf6ee;
+      --bg-2: #f9e8dc;
+      --bg-3: #f4d8cf;
+      --card: rgba(255, 253, 249, 0.92);
+      --ink: #3a2e28;
+      --muted: #7a6a60;
+      --accent: #d4715e;
+      --accent-deep: #be5d4b;
+      --accent-soft: #f7dfd8;
+      --gold: #cfa153;
+      --border: #ecd9cc;
+      --shadow: 0 22px 50px rgba(96, 63, 47, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans SC", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating soft petals / light particles */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -24px;
+      border-radius: 50% 0 50% 50%;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 10px rgba(255, 224, 210, 0.6);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(105vh) translateX(60px) rotate(320deg); opacity: 0; }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(253, 246, 238, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(236, 217, 204, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Gowun Batang", "Noto Serif SC", serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(212, 113, 94, 0.18);
+    }
+
+    .controls { display: flex; gap: 8px; }
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      font-family: inherit;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 14px rgba(96, 63, 47, 0.08);
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      padding: 12px 28px;
+      font-size: 0.96rem;
+      box-shadow: 0 10px 22px rgba(212, 113, 94, 0.28);
+    }
+    button.primary:hover {
+      background: linear-gradient(135deg, #dd7b68, #b65341);
+      transform: translateY(-1.5px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--accent-deep);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: "Gowun Batang", "Noto Serif SC", serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* Warm letter card */
+    .form-card {
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid rgba(236, 217, 204, 0.95);
+      border-radius: 26px;
+      padding: 36px 32px 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.6deg);
+      width: 112px;
+      height: 24px;
+      background: rgba(207, 161, 83, 0.36);
+      border: 1px solid rgba(207, 161, 83, 0.25);
+      border-radius: 4px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px 24px; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin: 16px 0 7px;
+      color: var(--ink);
+    }
+    .row-2 label { margin-top: 4px; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fffdfb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(212, 113, 94, 0.14);
+    }
+    textarea {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .upload-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px dashed #dcbfb0;
+      border-radius: 14px;
+      background: #fff9f5;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #fff2eb;
+    }
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .upload-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .upload-text strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .preview-wrap {
+      position: relative;
+      margin-top: 12px;
+      display: none;
+    }
+    .preview {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .remove-photo {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      background: rgba(58, 46, 40, 0.75);
+      color: #fff;
+      border: none;
+    }
+
+    .submit-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--accent-deep);
+      text-align: center;
+      min-height: 1.4em;
+      font-weight: 500;
+    }
+
+    /* Teacher View */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tabs button.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+      padding-top: 8px;
+    }
+    .polaroid {
+      position: relative;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 15px 18px;
+      box-shadow: 0 14px 30px rgba(70, 48, 36, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 20px 38px rgba(70, 48, 36, 0.15);
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 18px;
+      background: rgba(207, 161, 83, 0.38);
+      border-radius: 3px;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 13px;
+    }
+    .polaroid .msg {
+      white-space: pre-wrap;
+      line-height: 1.65;
+      font-size: 0.94rem;
+      color: var(--ink);
+      font-family: "Gowun Batang", "Noto Serif SC", serif;
+    }
+    .polaroid .author {
+      margin-top: 14px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Fixed-height Slideshow */
+    .slideshow {
+      max-width: 700px;
+      min-height: 540px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slideshow img {
+      width: 100%;
+      height: 360px;
+      max-height: 360px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #f9efe7;
+      margin-bottom: 20px;
+    }
+    .slide-msg {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 1.06rem;
+      font-family: "Gowun Batang", "Noto Serif SC", serif;
+      margin: 0;
+    }
+    .slide-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* Hidden YouTube Audio Container */
+    #ytBgmWrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+
+    /* Teacher welcome music gate */
+    .welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(58, 46, 40, 0.34);
+      backdrop-filter: blur(10px);
+    }
+    .welcome-card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 28px 30px;
+      text-align: center;
+      box-shadow: 0 26px 60px rgba(58, 46, 40, 0.22);
+    }
+    .welcome-card h2 {
+      margin: 0 0 10px;
+      font-family: "Gowun Batang", "Noto Serif SC", serif;
+      font-size: 1.55rem;
+      color: var(--ink);
+    }
+    .welcome-card p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+    .welcome-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .welcome-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 0.86rem;
+      padding: 6px 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div id="ytBgmWrap" aria-hidden="true"><div id="ytPlayer"></div></div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span id="brandText"></span>
+    </div>
+    <div class="controls">
+      <button type="button" id="bgmBtn"></button>
+      <button type="button" id="langBtn">한국어 / 中文</button>
+    </div>
+  </header>
+
+  <div class="welcome-gate" id="teacherGate" class="hidden" role="dialog" aria-modal="true">
+    <div class="welcome-card">
+      <div class="hero-badge" id="gateBadge"></div>
+      <h2 id="gateTitle"></h2>
+      <p id="gateDesc"></p>
+      <div class="welcome-actions">
+        <button type="button" class="primary" id="gateEnterBgm"></button>
+        <button type="button" class="welcome-ghost" id="gateEnterMute"></button>
+      </div>
+    </div>
+  </div>
+
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+    </section>
+
+    <section class="form-card" id="studentSection">
+      <form id="letterForm">
+        <div class="row-2">
+          <div>
+            <label for="sidInput" id="sidLabel"></label>
+            <input id="sidInput" type="text" required maxlength="20" />
+          </div>
+          <div>
+            <label for="nameInput" id="nameLabel"></label>
+            <input id="nameInput" type="text" required maxlength="40" />
+          </div>
+        </div>
+
+        <label for="msgInput" id="msgLabel"></label>
+        <textarea id="msgInput" required maxlength="1200"></textarea>
+
+        <label id="photoLabel"></label>
+        <div class="upload-box">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">
+            <strong id="uploadTitle"></strong>
+            <span id="uploadSub"></span>
+          </div>
+          <input id="photoInput" type="file" accept="image/*" />
+        </div>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="previewImg" class="preview" alt="preview" />
+          <button type="button" class="remove-photo" id="removePhotoBtn"></button>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="primary" id="submitBtn"></button>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </section>
+
+    <section id="teacherSection" class="hidden">
+      <div class="tabs">
+        <button type="button" id="tabBoard" class="active"></button>
+        <button type="button" id="tabSlide"></button>
+      </div>
+      <div id="boardView" class="board"></div>
+      <div id="slideView" class="slideshow hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwmBaWWEYjBT8wjt0lFGEhg8_QFZFNjDY-N4qPBk9ZpA0tYplPMJCbwpxQ0OKYnTJrrvw/exec';
+    const YT_VIDEO_ID = 'jKz7key1iYA';
+    const isTeacherMode = new URLSearchParams(location.search).get('mode') === 'teacher';
+
+    // Spawn soft floating petals
+    (function makePetals() {
+      const box = document.getElementById('petals');
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 8 + Math.random() * 10;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = 12 + Math.random() * 14 + 's';
+        p.style.animationDelay = -Math.random() * 20 + 's';
+        box.appendChild(p);
+      }
+    })();
+
+    const I18N = {
+      ko: {
+        brand: '선생님께 전하는 마음',
+        badgeStudent: '💌 비공개 롤링페이퍼',
+        badgeTeacher: '💌 감사와 추억의 편지함',
+        heroStudentTitle: '선생님께 전하는 마지막 마음',
+        heroStudentSub: '다른 친구들에게는 보이지 않으니 편하게 사진과 편지를 남겨 주세요.',
+        heroTeacherTitle: '선생님을 위한 편지 모음',
+        heroTeacherSub: '학생들이 정성껏 모은 사진과 따뜻한 이야기입니다.',
+        sidLabel: '학번',
+        sidPh: '예: 20105',
+        nameLabel: '이름',
+        namePh: '이름을 입력하세요',
+        msgLabel: '편지',
+        msgPh: '선생님께 전하고 싶은 감사한 마음이나 추억을 자유롭게 적어 주세요.',
+        photoLabel: '사진 올리기 (선택)',
+        uploadTitle: '본인 사진이나 선생님과 함께 찍은 사진을 올려주세요',
+        uploadSub: '클릭해서 사진 선택 · 자동 크기 최적화',
+        removePhoto: '사진 지우기',
+        submitBtn: '마음 보내기',
+        sending: '소중한 마음을 전송 중입니다...',
+        sent: '소중한 마음이 안전하게 전달되었어요. 고맙습니다!',
+        err: '전송 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.',
+        tabBoard: '편지 모음 보기',
+        tabSlide: '슬라이드쇼 감상',
+        bgmOn: '♪ BGM 켜짐',
+        bgmOff: '♪ BGM 끄기',
+        prev: '이전',
+        next: '다음',
+        autoOn: '자동 재생',
+        autoOff: '재생 중지',
+        empty: '아직 도착한 편지가 없어요.',
+        gateBadge: '♪ 임윤찬 피아노 · 아리랑',
+        gateTitle: '선생님을 위한 편지함이 도착했어요',
+        gateDesc: '잔잔한 피아노 선율과 함께 학생들의 편지와 사진을 감상해 보세요.',
+        gateEnterBgm: '♪ 음악과 함께 편지함 열기',
+        gateEnterMute: '소리 없이 열기'
+      },
+      zh: {
+        brand: '写给老师的信',
+        badgeStudent: '💌 私密留言板',
+        badgeTeacher: '💌 感恩与回忆信箱',
+        heroStudentTitle: '写给老师的临别心意',
+        heroStudentSub: '其他同学看不到，请放心留下照片和信件。',
+        heroTeacherTitle: '给老师的信件合集',
+        heroTeacherSub: '这是同学们用心留下的照片与温暖回忆。',
+        sidLabel: '学号',
+        sidPh: '例：20105',
+        nameLabel: '姓名',
+        namePh: '请输入姓名',
+        msgLabel: '留言',
+        msgPh: '请写下想对老师说的话或美好回忆。',
+        photoLabel: '上传照片（可选）',
+        uploadTitle: '请上传自己的照片或与老师的合影',
+        uploadSub: '点击选择照片 · 自动优化大小',
+        removePhoto: '移除照片',
+        submitBtn: '发送心意',
+        sending: '正在发送...',
+        sent: '您的心意已安全送达，谢谢！',
+        err: '发送失败，请稍后再试。',
+        tabBoard: '查看信件合集',
+        tabSlide: '幻灯片浏览',
+        bgmOn: '♪ 背景音乐 开',
+        bgmOff: '♪ 背景音乐 关',
+        prev: '上一张',
+        next: '下一张',
+        autoOn: '自动播放',
+        autoOff: '停止播放',
+        empty: '还没有收到信件。',
+        gateBadge: '♪ 任允灿钢琴 · 阿里郎',
+        gateTitle: '给老师的信箱已准备好',
+        gateDesc: '伴随柔和的钢琴旋律，浏览同学们的信件与照片吧。',
+        gateEnterBgm: '♪ 开启音乐并打开信箱',
+        gateEnterMute: '静音打开'
+      }
+    };
+
+    let lang = localStorage.getItem('rp_lang') || (isTeacherMode ? 'zh' : 'ko');
+    let letters = [];
+    let slideIdx = 0;
+    let autoTimer = null;
+
+    // YouTube IFrame API BGM (Autoplay attempt + first-gesture unlock)
+    let ytPlayer = null;
+    let ytReady = false;
+    let bgmPlaying = false;
+    let userPausedBgm = false;
+    let pendingPlay = true;
+
+    function tryStartBgm() {
+      if (userPausedBgm || !ytReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(45);
+        ytPlayer.playVideo();
+      } catch (e) {}
+    }
+
+    function armFirstGestureAutoplay() {
+      const unlock = () => {
+        if (userPausedBgm) return;
+        pendingPlay = true;
+        tryStartBgm();
+        window.removeEventListener('pointerdown', unlock, true);
+        window.removeEventListener('keydown', unlock, true);
+        window.removeEventListener('touchstart', unlock, true);
+      };
+      window.addEventListener('pointerdown', unlock, true);
+      window.addEventListener('keydown', unlock, true);
+      window.addEventListener('touchstart', unlock, true);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '1',
+        width: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            ytPlayer.setVolume(45);
+            try {
+              ytPlayer.mute();
+              ytPlayer.playVideo();
+            } catch (e) {}
+            if (pendingPlay && !userPausedBgm) {
+              tryStartBgm();
+            }
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              const stillMuted = ytPlayer && typeof ytPlayer.isMuted === 'function' && ytPlayer.isMuted();
+              if (!stillMuted) {
+                bgmPlaying = true;
+                pendingPlay = false;
+                bgmBtn.textContent = t('bgmOn');
+              } else {
+                // Muted autoplay is running; wait for first gesture to unmute
+                bgmPlaying = false;
+                bgmBtn.textContent = t('bgmOff');
+              }
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              bgmPlaying = false;
+              bgmBtn.textContent = t('bgmOff');
+            }
+          }
+        }
+      });
+    };
+
+    (function loadYT() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+      armFirstGestureAutoplay();
+    })();
+
+    function toggleBgm() {
+      if (!ytReady || !ytPlayer) {
+        userPausedBgm = bgmPlaying || pendingPlay;
+        pendingPlay = !userPausedBgm;
+        bgmBtn.textContent = pendingPlay ? t('bgmOn') : t('bgmOff');
+        return;
+      }
+      if (bgmPlaying) {
+        userPausedBgm = true;
+        pendingPlay = false;
+        ytPlayer.pauseVideo();
+        bgmPlaying = false;
+        bgmBtn.textContent = t('bgmOff');
+      } else {
+        userPausedBgm = false;
+        pendingPlay = true;
+        ytPlayer.unMute();
+        ytPlayer.setVolume(45);
+        ytPlayer.playVideo();
+        bgmPlaying = true;
+        bgmBtn.textContent = t('bgmOn');
+      }
+    }
+    bgmBtn.addEventListener('click', toggleBgm);
+
+    function t(key) { return I18N[lang][key] || key; }
+
+    function applyLang() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'ko';
+      brandText.textContent = t('brand');
+      heroBadge.textContent = isTeacherMode ? t('badgeTeacher') : t('badgeStudent');
+      heroTitle.textContent = isTeacherMode ? t('heroTeacherTitle') : t('heroStudentTitle');
+      heroSub.textContent = isTeacherMode ? t('heroTeacherSub') : t('heroStudentSub');
+      sidLabel.textContent = t('sidLabel');
+      sidInput.placeholder = t('sidPh');
+      nameLabel.textContent = t('nameLabel');
+      nameInput.placeholder = t('namePh');
+      msgLabel.textContent = t('msgLabel');
+      msgInput.placeholder = t('msgPh');
+      photoLabel.textContent = t('photoLabel');
+      uploadTitle.textContent = t('uploadTitle');
+      uploadSub.textContent = t('uploadSub');
+      removePhotoBtn.textContent = t('removePhoto');
+      submitBtn.textContent = t('submitBtn');
+      tabBoard.textContent = t('tabBoard');
+      tabSlide.textContent = t('tabSlide');
+      bgmBtn.textContent = bgmPlaying ? t('bgmOn') : t('bgmOff');
+      gateBadge.textContent = t('gateBadge');
+      gateTitle.textContent = t('gateTitle');
+      gateDesc.textContent = t('gateDesc');
+      gateEnterBgm.textContent = t('gateEnterBgm');
+      gateEnterMute.textContent = t('gateEnterMute');
+      if (isTeacherMode) renderTeacher();
+    }
+
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'ko' ? 'zh' : 'ko';
+      localStorage.setItem('rp_lang', lang);
+      applyLang();
+    });
+
+    function compressImage(file, maxSide = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg', preview: dataUrl });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let compressedPhoto = null;
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) { clearPhoto(); return; }
+      compressedPhoto = await compressImage(file);
+      previewImg.src = compressedPhoto.preview;
+      previewWrap.style.display = 'block';
+    });
+
+    function clearPhoto() {
+      compressedPhoto = null;
+      photoInput.value = '';
+      previewWrap.style.display = 'none';
+      previewImg.src = '';
+    }
+    removePhotoBtn.addEventListener('click', clearPhoto);
+
+    letterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusMsg.textContent = t('sending');
+      const fullName = `${sidInput.value.trim()} ${nameInput.value.trim()}`.trim();
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            name: fullName,
+            message: msgInput.value.trim(),
+            photoBase64: compressedPhoto?.base64 || '',
+            photoMime: compressedPhoto?.mime || ''
+          })
+        });
+        letterForm.reset();
+        clearPhoto();
+        statusMsg.textContent = t('sent');
+      } catch (err) {
+        statusMsg.textContent = t('err');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function loadLettersJsonp() {
+      return new Promise((resolve, reject) => {
+        const cbName = 'rp_cb_' + Date.now();
+        const script = document.createElement('script');
+        window[cbName] = (data) => {
+          delete window[cbName];
+          script.remove();
+          resolve(data);
+        };
+        script.onerror = () => {
+          delete window[cbName];
+          script.remove();
+          reject(new Error('jsonp failed'));
+        };
+        script.src = `${APPS_SCRIPT_URL}?callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    function renderTeacher() {
+      if (!letters.length) {
+        boardView.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted)">${t('empty')}</p>`;
+        slideView.innerHTML = `<p style="color:var(--muted)">${t('empty')}</p>`;
+        return;
+      }
+      boardView.innerHTML = letters.map((item, idx) => `
+        <article class="polaroid" style="transform: rotate(${((idx % 5) - 2) * 1.1}deg)">
+          ${item.photoUrl ? `<img src="${item.photoUrl}" alt="" loading="lazy" />` : ''}
+          <div class="msg">${escapeHtml(item.message)}</div>
+          <div class="author">— ${escapeHtml(item.name)}</div>
+        </article>
+      `).join('');
+
+      const cur = letters[slideIdx % letters.length];
+      slideView.innerHTML = `
+        <div>
+          ${cur.photoUrl ? `<img src="${cur.photoUrl}" alt="" />` : ''}
+          <p class="slide-msg">${escapeHtml(cur.message)}</p>
+          <p style="color:var(--muted);font-weight:600;margin-top:14px;">— ${escapeHtml(cur.name)} (${(slideIdx % letters.length) + 1} / ${letters.length})</p>
+        </div>
+        <div class="slide-nav">
+          <button type="button" onclick="stepSlide(-1)">${t('prev')}</button>
+          <button type="button" onclick="toggleAuto()">${autoTimer ? t('autoOff') : t('autoOn')}</button>
+          <button type="button" onclick="stepSlide(1)">${t('next')}</button>
+        </div>
+      `;
+    }
+
+    window.stepSlide = (d) => {
+      slideIdx = (slideIdx + d + letters.length) % letters.length;
+      renderTeacher();
+    };
+
+    window.toggleAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      } else {
+        autoTimer = setInterval(() => window.stepSlide(1), 4500);
+      }
+      renderTeacher();
+    };
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    tabBoard.addEventListener('click', () => {
+      tabBoard.classList.add('active');
+      tabSlide.classList.remove('active');
+      boardView.classList.remove('hidden');
+      slideView.classList.add('hidden');
+    });
+
+    tabSlide.addEventListener('click', () => {
+      tabSlide.classList.add('active');
+      tabBoard.classList.remove('active');
+      slideView.classList.remove('hidden');
+      boardView.classList.add('hidden');
+    });
+
+    function closeTeacherGate(withBgm) {
+      teacherGate.classList.add('hidden');
+      if (withBgm) {
+        userPausedBgm = false;
+        pendingPlay = true;
+        if (ytReady && ytPlayer) {
+          tryStartBgm();
+          bgmPlaying = true;
+          bgmBtn.textContent = t('bgmOn');
+        } else {
+          bgmBtn.textContent = t('bgmOn');
+        }
+      } else {
+        userPausedBgm = true;
+        pendingPlay = false;
+        if (ytReady && ytPlayer) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        bgmPlaying = false;
+        bgmBtn.textContent = t('bgmOff');
+      }
+    }
+
+    gateEnterBgm.addEventListener('click', () => closeTeacherGate(true));
+    gateEnterMute.addEventListener('click', () => closeTeacherGate(false));
+
+    (async function init() {
+      if (isTeacherMode) {
+        studentSection.classList.add('hidden');
+        teacherSection.classList.remove('hidden');
+        teacherGate.classList.remove('hidden');
+        applyLang();
+        try {
+          const data = await loadLettersJsonp();
+          if (data && data.ok) { letters = data.items || []; renderTeacher(); }
+        } catch (e) {
+          boardView.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted)">${t('err')}</p>`;
+        }
+      } else {
+        applyLang();
+      }
+    })();
+  </script>
+</body>
+</html>
